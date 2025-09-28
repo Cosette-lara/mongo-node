@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuarios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+<body class="container">
+  <h3 class="center-align">Usuarios</h3>
+  <a href="/users/new" class="btn green">+ Nuevo Usuario</a>
+
+  <ul class="collection">
+    <% users.forEach(user => { %>
+      <li class="collection-item">
+        <strong><%= user.name %></strong> - <%= user.email %>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

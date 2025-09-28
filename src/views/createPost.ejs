@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevo Post</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+<body class="container">
+
+  <h3 class="center-align">Crear Nuevo Post</h3>
+  <form action="/posts" method="POST" class="col s12">
+
+    <div class="input-field">
+      <input id="title" name="title" type="text" required minlength="5" maxlength="30">
+      <label for="title">Título</label>
+    </div>
+
+    <div class="input-field">
+      <textarea id="content" name="content" class="materialize-textarea" required minlength="10"></textarea>
+      <label for="content">Contenido</label>
+    </div>
+
+    <div class="input-field">
+      <input id="hashtags" name="hashtags" type="text" placeholder="Ej: #node,#mongo,#social">
+      <label for="hashtags">Hashtags</label>
+    </div>
+
+    <div class="input-field">
+      <input id="imageUrl" name="imageUrl" type="url">
+      <label for="imageUrl">URL de Imagen</label>
+    </div>
+
+    <div class="input-field">
+      <select name="userId" required>
+        <option value="" disabled selected>Selecciona un autor</option>
+        <% users.forEach(user => { %>
+          <option value="<%= user._id %>"><%= user.name %> <%= user.lastName %></option>
+        <% }) %>
+      </select>
+      <label>Autor</label>
+    </div>
+
+    <div class="center-align" style="margin-top:20px;">
+      <button type="submit" class="btn waves-effect waves-light blue">Guardar</button>
+      <a href="/posts" class="btn grey">Cancelar</a>
+    </div>
+  </form>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      M.FormSelect.init(document.querySelectorAll('select'));
+    });
+  </script>
+</body>
+</html>

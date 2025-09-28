@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media - Posts</title>
+  <!-- Importar Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <!-- Iconos de Google -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="grey lighten-4">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-wrapper teal">
+      <a href="/" class="brand-logo center">Social Media</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h4 class="center-align">Lista de Posts</h4>
+
+    <div class="center-align" style="margin-bottom: 20px;">
+      <a href="/posts/new" class="btn green">+ Nuevo Post</a>
+    </div>
+
+    <div class="row">
+      <% if (posts.length === 0) { %>
+        <p class="center-align">No hay posts aún.</p>
+      <% } else { %>
+        <% posts.forEach(post => { %>
+          <div class="col s12 m6 l4">
+            <div class="card">
+              <div class="card-image">
+                <img src="<%= post.imageUrl || 'https://via.placeholder.com/400x250?text=Sin+Imagen' %>" 
+                     alt="Imagen del post">
+              </div>
+              <div class="card-content">
+                <span class="card-title"><%= post.title %></span>
+                <p><%= post.content %></p>
+
+                <% if (post.hashtags && post.hashtags.length > 0) { %>
+                  <p>
+                    <strong>Hashtags:</strong>
+                    <% post.hashtags.forEach(tag => { %>
+                      <span class="chip">#<%= tag %></span>
+                    <% }) %>
+                  </p>
+                <% } %>
+              </div>
+              <div class="card-action">
+                <div class="right">
+                  <a href="/posts/edit/<%= post._id %>" class="btn-flat">
+                    <i class="material-icons teal-text">edit</i>
+                  </a>
+                  <form action="/posts/delete/<%= post._id %>" method="POST" style="display:inline;">
+                    <button type="submit" class="btn-flat">
+                      <i class="material-icons red-text">delete</i>
+                    </button>
+                  </form>
+                </div>
+                <span><strong>Autor:</strong> <%= post.user?.name || "Desconocido" %></span>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Importar Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
+
